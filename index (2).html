@@ -1,0 +1,269 @@
+ <!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ABABCI(Associação Babaçu Científico)</title>
+  <meta name="description" content="Portal de periódicos técnico-científicos de acesso aberto. Exemplo alinhado às orientações da CBISSN para solicitação de ISSN (portal e recurso contínuo)." />
+  <style>
+    :root{
+      --bg:#0f172a; --card:#111827; --muted:#94a3b8; --text:#e5e7eb; --accent:#22c55e; --accent-2:#38bdf8; --border:#1f2937;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0}
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Inter,Arial,sans-serif;background:linear-gradient(120deg,#0b1225,#0f172a 40%,#0b1120);color:var(--text);line-height:1.6}
+    a{color:var(--accent-2);text-decoration:none}
+    a:hover{text-decoration:underline}
+    .container{max-width:1100px;margin:0 auto;padding:24px}
+    header{position:sticky;top:0;z-index:50;background:rgba(2,6,23,.75);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+    nav{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:12px 0}
+    nav .brand{display:flex;align-items:center;gap:10px;font-weight:700}
+    .tag{font-size:12px;border:1px solid var(--border);border-radius:999px;padding:2px 8px;color:var(--muted)}
+    .btn{display:inline-block;border:1px solid var(--border);background:#0b1222;border-radius:12px;padding:10px 14px;font-weight:600}
+    .btn:hover{transform:translateY(-1px)}
+    .grid{display:grid;gap:18px}
+    .grid-2{grid-template-columns:1fr 1fr}
+    .card{background:radial-gradient(1200px 400px at 10% -10%,rgba(56,189,248,.08),transparent),linear-gradient(180deg,rgba(255,255,255,.02),transparent);border:1px solid var(--border);border-radius:18px;padding:18px}
+    .hero{padding:28px 0}
+    h1,h2,h3{line-height:1.2;margin:0 0 10px}
+    h1{font-size:clamp(28px,3.4vw,46px)}
+    h2{font-size:clamp(22px,2.6vw,32px);margin-top:18px}
+    h3{font-size:clamp(18px,2vw,24px);margin-top:12px;color:#cbd5e1}
+    p{margin:8px 0}
+    ul{margin:8px 0 8px 20px}
+    table{width:100%;border-collapse:separate;border-spacing:0 8px; text-align: center}
+    th,td{padding:10px;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+    th:first-child,td:first-child{border-left:1px solid var(--border);border-top-left-radius:10px;border-bottom-left-radius:10px}
+    th:last-child,td:last-child{border-right:1px solid var(--border);border-top-right-radius:10px;border-bottom-right-radius:10px}
+    .kbd{font-family:ui-monospace,Menlo,Consolas,monospace;background:#0b1222;border:1px solid var(--border);border-radius:8px;padding:2px 6px;color:#cbd5e1}
+    .footer{color:var(--muted);font-size:14px;border-top:1px solid var(--border);margin-top:28px;padding-top:18px}
+    .pill{display:inline-flex;align-items:center;gap:8px;background:#0b1222;border:1px solid var(--border);border-radius:999px;padding:6px 12px}
+    .badge{font-size:11px;border:1px solid var(--border);padding:2px 6px;border-radius:6px;color:#cbd5e1}
+    .muted{color:var(--muted)}
+    .list-clean{list-style:none;margin:0;padding:0}
+    .periodo{font-weight:700;color:#a7f3d0}
+    .toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+    .toc a{border:1px solid var(--border);padding:6px 10px;border-radius:10px}
+    .sr-only{position:absolute;left:-10000px}
+    @media (max-width:900px){.grid-2{grid-template-columns:1fr}}
+  </style>
+  <!-- libs para PDF (apenas para gerar o arquivo de capturas exigido pela CBISSN) -->
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <div class="brand"><span style="display:inline-flex;width:28px;height:28px;border-radius:8px;background:conic-gradient(from 160deg, var(--accent), var(--accent-2));"></span> ABABCI — <span class="muted">Associação Babaçu Científico</span></div>
+        <div class="toc">
+          <a href="#apresentacao">Apresentação</a>
+          <a href="#expediente">Expediente</a>
+          <a href="#periodicos">Lista de Periódicos</a>
+          <a href="#edicoes">Edições Publicadas</a>
+          <a href="#artigo-exemplo">Artigo</a>
+        
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 1) Tela do conteúdo editorial / apresentação do portal (EXIGÊNCIA) -->
+    <section id="apresentacao" class="hero card" aria-labelledby="h-apres">
+      <h1 id="h-apres">Bem Vindo!</h1>
+      <p>O <strong>Portal de Periódicos do ABABCI</strong> é um <em>recurso contínuo</em> de divulgação <span class="badge">técnico-científica</span>, com foco multidisciplinar. O portal adota acesso aberto, revisão por pares para os periódicos científicos, e boas práticas de preservação e indexação.</p>
+      <p><span class="pill"><span class="periodo">Periodicidade (portal):</span> atualização contínua</span> <span class="pill"><span class="periodo">Título do portal:</span> ABABCI - Associação Babaçu Científico</span> <span class="pill"><span class="periodo">URL:</span>https://editora.22web.org/</span></p>
+     
+    </section>
+
+    <!-- 2) Tela do EXPEDIENTE do portal (EXIGÊNCIA) -->
+    <section id="expediente" class="card" aria-labelledby="h-exp">
+      <h2 id="h-exp">Expediente do Portal</h2>
+      <p>O portal é mantido pela <strong>ABABCI - Associação Babaçu Científico.</strong> Informações institucionais:</p>
+      <ul>
+        <li><strong>Periodicidade dos periódicos:</strong> trimestral</li>
+        <li><strong>Entidade responsável:</strong> ABABCI(Associação Babaçu Científico)</li>
+        <li><strong>Contato:</strong> coopbabacu@gmail.com — +55 (99) 98462-0900</li>
+      </ul>
+      <h3>Corpo Editorial</h3>
+      <table>
+        <thead>
+          <tr><th>Função</th><th>Nome</th><th>Afiliação</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Presidente</td><td>Esp. Samuel S. Sousa</td><td>ABABCI</td></tr>
+          <tr><td>Vice-presidente</td><td>Esp. Prof. Maluana P. Lima</td><td>ABABCI</td></tr>
+        </tbody>
+      </table>
+    
+    </section>
+
+    <!-- 3) Primeira tela onde aparecem os links dos periódicos (EXIGÊNCIA do portal) -->
+    <section id="periodicos" class="card" aria-labelledby="h-per">
+      <h2 id="h-per">Lista de Periódicos Disponíveis</h2>
+      <p>Todos os periódicos com <strong>edições já publicadas</strong> estão listados abaixo.</p>
+
+<ol class="list-clean">
+  Nenhuma publicação disponível.
+  </ol>
+      <!--
+      <ol class="list-clean">
+        <li class="card" style="padding:12px">
+          <h3>Revista Atlas de Computação Aplicada (RACA)</h3>
+          <p class="muted">Escopo: IA aplicada, sistemas distribuídos, segurança, engenharia de software.</p>
+          <p>
+            <a href="#edicoes-raca" class="btn">Ver edições</a>
+            <span class="badge">Trimestral</span>
+            <span class="badge">Acesso aberto</span>
+          </p>
+        </li>
+        
+      </ol>-->
+       </section>
+
+    <!-- RECURSO CONTÍNUO (Sites/Blogs) - Página das EDIÇÕES com designações numéricas -->
+    <section id="edicoes" class="card" aria-labelledby="h-ed">
+      <h2 id="h-ed">Edições Publicadas</h2>
+      <p>Use as seções abaixo para acessar as edições por periódico, com <strong>designações numéricas</strong> no padrão <span class="kbd">Vol.</span>/<span class="kbd">No.</span>/<span class="kbd">Ano</span>.</p>
+      <div class="grid grid-2">
+       <!-- <div id="edicoes-raca" class="card">
+          <h3>RACA — Revista Atlas de Computação Aplicada</h3>
+          <ul>
+            <li><strong>Vol. 1, No. 1 (2025)</strong> — 5 artigos publicados — <a href="#raca-v1n1">ver sumário</a></li>
+            <li><strong>Vol. 1, No. 2 (2025)</strong> — 5 artigos publicados — <a href="#raca-v1n2">ver sumário</a></li>
+          </ul>
+        </div>
+        <div id="edicoes-csd" class="card">
+          <h3>Cadernos de Saúde Digital</h3>
+          <ul>
+            <li><strong>Vol. 1, No. 1 (2025)</strong> — 5 artigos publicados — <a href="#csd-v1n1">ver sumário</a></li>
+          </ul>
+        </div>-->
+
+        Nenhuma publicação disponível.
+      </div>
+      
+    </section>
+
+    <!-- SUMÁRIOS (5 ARTIGOS CADA)
+    <section id="raca-v1n1" class="card">
+      <h2>RACA — Vol. 1, No. 1 (2025)</h2>
+      <ol>
+        <li><a href="#artigo-exemplo" data-artigo="IA-Prod">IA aplicada à produtividade de software</a></li>
+        <li><a href="#artigo-exemplo" data-artigo="Edge-Stream">Processamento de streams em borda</a></li>
+        <li><a href="#artigo-exemplo" data-artigo="Sec-ZT">Modelo Zero Trust em PMEs</a></li>
+        <li><a href="#artigo-exemplo" data-artigo="LLM-Edu">LLMs no ensino técnico</a></li>
+        <li><a href="#artigo-exemplo" data-artigo="Green-Cloud">Green computing na nuvem</a></li>
+      </ol>
+    </section>
+
+    <section id="raca-v1n2" class="card">
+      <h2>RACA — Vol. 1, No. 2 (2025)</h2>
+      <ol>
+        <li><a href="#artigo-exemplo" data-artigo="Test-Flaky">Testes flaky: diagnóstico</a></li>
+        <li><a href="#artigo-exemplo" data-artigo="Perf-WebRTC">Métricas de WebRTC em produção</a></li>
+        <li><a href="#artigo-exemplo" data-artigo="Graph-ML">Aprendizado em grafos</a></li>
+        <li><a href="#artigo-exemplo" data-artigo="DevSecOps">Pipeline DevSecOps</a></li>
+        <li><a href="#artigo-exemplo" data-artigo="Cost-AI">Custos de IA generativa</a></li>
+      </ol>
+    </section>
+
+    <section id="csd-v1n1" class="card">
+      <h2>Cadernos de Saúde Digital — Vol. 1, No. 1 (2025)</h2>
+      <ol>
+        <li><a href="#artigo-exemplo" data-artigo="FHIR-Inter">Interoperabilidade com FHIR</a></li>
+        <li><a href="#artigo-exemplo" data-artigo="Telehealth-Ux">UX em telessaúde</a></li>
+        <li><a href="#artigo-exemplo" data-artigo="IoMT-Seg">Segurança em IoMT</a></li>
+        <li><a href="#artigo-exemplo" data-artigo="LAIS-Indic">Indicadores de desfecho</a></li>
+        <li><a href="#artigo-exemplo" data-artigo="NLP-Pront">NLP em prontuários</a></li>
+      </ol>
+    </section>
+ -->
+    <!-- 4) Cópia de um dos artigos/matérias (EXIGÊNCIA) -->
+    <article id="artigo-exemplo" class="card" aria-labelledby="h-art">
+      <h2 id="h-art">Artigo destaque</h2>
+      <!--
+      <p class="muted">Esta seção fornece um <strong>artigo completo de exemplo</strong> para atender à exigência de “cópia de um dos artigos ou matérias”. O conteúdo abaixo é fictício e serve como modelo de estrutura, autoria, afiliações e referências.</p>
+      <hr style="border-color:var(--border);opacity:.5"/>
+      <h3>Título: IA aplicada à produtividade de software</h3>
+      <p><strong>Autores:</strong> Ana P. Dantas (UFC), Bruno K. Nogueira (IFCE)</p>
+      <p><strong>Periódico:</strong> RACA — <strong>Vol. 1</strong>, <strong>No. 1</strong>, <strong>2025</strong> | <strong>DOI:</strong> 10.1234/raca.v1n1.0001</p>
+      <p><strong>Resumo:</strong> Este artigo analisa o impacto de técnicas de aprendizado de máquina na produtividade de equipes de desenvolvimento, com ênfase em assistentes de código e análise estática inteligente.</p>
+      <h3>1. Introdução</h3>
+      <p>Ferramentas de IA têm sido incorporadas a IDEs e pipelines de integração contínua. A adoção gera ganhos em tarefas repetitivas e recomendações contextuais.</p>
+      <h3>2. Métodos</h3>
+      <p>Estudo quase-experimental com 12 equipes, mensurando throughput, lead time e taxa de defeitos antes/depois da introdução de IA.</p>
+      <h3>3. Resultados</h3>
+      <p>Observou-se aumento médio de 18% no throughput e redução de 11% no lead time sem piora estatisticamente significativa na qualidade do código.</p>
+      <h3>4. Discussão e Conclusões</h3>
+      <p>Resultados sugerem benefícios, porém ressaltam a importância de governança, ética e segurança. Estudos futuros devem avaliar correlação com dívida técnica.</p>
+      <h3>Referências</h3>
+      <ul>
+        <li>Autor A. (2024). Título X. Revista Y, 12(3), 1–12.</li>
+        <li>Autor B. (2023). Título Z. Conferência W, 45–58.</li>
+      </ul>-->
+
+      Nenhum artigo encontrado.
+    </article>
+
+    
+
+    <section class="footer">
+      <p>© 2025 ABABCI-Associação Babaçu Científico — Portal de Periódicos. Todos os direitos reservados.</p>
+    </section>
+  </main>
+
+  <script>
+    // Navegação: rolagem suave
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click',e=>{
+        const id=a.getAttribute('href').slice(1);
+        const el=document.getElementById(id);
+        if(el){ e.preventDefault(); el.scrollIntoView({behavior:'smooth',block:'start'}); }
+      });
+    });
+
+    // Gerar PDF com html2canvas + jsPDF
+    async function capturaSeletor(pdf, seletor, titulo){
+      const el=document.querySelector(seletor);
+      if(!el) return;
+      const canvas=await html2canvas(el,{scale:2,backgroundColor:'#0f172a'});
+      const img=canvas.toDataURL('image/jpeg',0.8);
+      const pageW=pdf.internal.pageSize.getWidth();
+      const pageH=pdf.internal.pageSize.getHeight();
+      const ratio=canvas.width/canvas.height;
+      const imgW=pageW-20; // margens
+      const imgH=imgW/ratio;
+      pdf.addPage();
+      pdf.setFontSize(12); pdf.text(titulo,10,10);
+      pdf.addImage(img,'JPEG',10,16,imgW,Math.min(imgH,pageH-26),'','FAST');
+    }
+
+    document.getElementById('btnPdf').addEventListener('click', async()=>{
+      const { jsPDF } = window.jspdf;
+      const pdf=new jsPDF('p','mm','a4');
+      pdf.deletePage(1); // começaremos adicionando páginas manualmente
+      const modo=[...document.querySelectorAll('input[name="modo"]')].find(i=>i.checked)?.value||'portal';
+
+      if(modo==='portal'){
+        await capturaSeletor(pdf,'#apresentacao','1) Apresentação do portal');
+        await capturaSeletor(pdf,'#expediente','2) Expediente do portal');
+        await capturaSeletor(pdf,'#periodicos','3) Lista de periódicos (primeira tela)');
+      }else{
+        await capturaSeletor(pdf,'#apresentacao','1) Apresentação do recurso contínuo');
+        await capturaSeletor(pdf,'#expediente','2) Expediente (recurso contínuo)');
+        await capturaSeletor(pdf,'#edicoes','3) Edições publicadas (primeira tela)');
+        await capturaSeletor(pdf,'#artigo-exemplo','4) Cópia de um artigo/matéria');
+      }
+
+      // Otimização simples: remover páginas vazias e salvar
+      if(pdf.getNumberOfPages()===0){
+        alert('Nada para exportar.');
+        return;
+      }
+      pdf.save(`capturas-cbissn-${modo}.pdf`);
+    });
+  </script>
+</body>
+</html>
